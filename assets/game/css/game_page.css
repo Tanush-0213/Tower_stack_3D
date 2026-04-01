@@ -1,0 +1,126 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* This completely removes the scrollbars! */
+    background-color: #D3D4D9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+canvas {
+    display: block; /* Removes weird invisible margins around the 3D canvas */
+}
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #333;
+    background: #FFFFFC; /* Pastel Off-White */
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    /* I removed pointer-events: none so you can click the buttons! */
+}
+
+#game-over h1 {
+    margin-top: 0;
+    font-size: 2.5rem;
+    color: #FFADAD; /* Pastel Red */
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.game-over-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.game-over-buttons button {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #444;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.game-over-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.game-over-buttons button:active {
+    transform: translateY(0);
+}
+
+/* Button Colors */
+#play-again-btn {
+    background-color: #CAFFBF; /* Pastel Green */
+}
+
+#go-back-btn {
+    background-color: #FFD6A5; /* Pastel Orange */
+}
+
+.game-over-buttons a {
+    text-decoration: none;
+}
+#score {
+    position: absolute; /* Takes it out of the normal layout so it floats */
+    top: 30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 5rem; /* Makes the number massive */
+    font-weight: 900;
+    color: #FFFFFC; /* Matches your pastel off-white */
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Soft 3D drop shadow */
+    pointer-events: none; /* CRITICAL: Lets you click "through" the number to play the game */
+    z-index: 100; /* Keeps it above the 3D canvas */
+    margin: 0;
+}
+
+/* Scoreboard styling inside the Game Over menu */
+.score-board {
+    margin-bottom: 25px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.score-board p {
+    margin: 5px 0;
+    font-size: 1.5rem;
+    color: #555;
+    font-weight: bold;
+}
+
+#high-score {
+    color: #ffb4a2; /* A nice contrasting pastel color for the best score */
+    font-size: 1.2rem;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    background: linear-gradient(45deg, #749BC2, #9181BA, #C996CC, #89B5AF);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+
+}
+
+/* This keyframe animation slowly moves the gradient around */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}

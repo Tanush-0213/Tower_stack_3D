@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Setup</title>
+    <link rel="stylesheet" href="{% static 'game/css/style.css' %}?v=4">
+</head>
+<body class="home-body" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+
+    <div id="menu-3d-background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none;"></div>
+
+    <div style="position: relative; z-index: 10; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 350px; border: 2px solid rgba(255,255,255,0.8); text-align: center;">
+        
+        <h2 style="color: #333; margin-top: 0; font-weight: 900; text-transform: uppercase;">🎮 Create Room</h2>
+        <p style="color: #555; margin-bottom: 20px;">Pass & Play Multiplayer!</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 20px; text-align: left;">
+                <label style="font-weight: bold; color: #555;">Number of Players:</label>
+                <input type="number" id="player-count" min="2" max="100" value="2" 
+                       style="margin-top: 8px; width: 100%; padding: 10px; border-radius: 8px; border: 2px solid #ccc; font-size: 1.2rem; box-sizing: border-box;">
+            </div>
+
+            <div id="name-inputs" style="text-align: left; margin-bottom: 20px; max-height: 250px; overflow-y: auto; padding-right: 5px;">
+                </div>
+
+            <button type="submit" class="play-btn" style="width: 100%; padding: 15px; font-size: 1.2rem; margin: 0;">Start Match!</button>
+        </form>
+        
+        <script>
+        const countSelect = document.getElementById('player-count');
+        const inputsContainer = document.getElementById('name-inputs');
+
+        function generateInputs() {
+            // Prevent people from entering 0 or negative numbers
+            let count = parseInt(countSelect.value) || 2; 
+            if (count < 2) count = 2;
+            if (count > 100) count = 100; // A safe maximum so the browser doesn't crash
+
+            inputsContainer.innerHTML = ''; 
+            
+            for (let i = 1; i <= count; i++) {
+                // 🔥 NEW: We removed the 'required' attribute, so blank boxes are allowed!
+                inputsContainer.innerHTML += `
+                    <div style="margin-bottom: 10px;">
+                        <input type="text" name="players[]" placeholder="Player ${i} (Optional)"
+                               style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+                    </div>
+                `;
+            }
+        }
+
+        generateInputs();
+        // Use 'input' instead of 'change' so it updates instantly as you type!
+        countSelect.addEventListener('input', generateInputs);
+    </script>
+
+    <script type="module" src="{% static 'game/js/menu_3d.js' %}"></script>
+
+    <script>
+        const countSelect = document.getElementById('player-count');
+        const inputsContainer = document.getElementById('name-inputs');
+
+        function generateInputs() {
+            const count = parseInt(countSelect.value);
+            inputsContainer.innerHTML = ''; // Clear old inputs
+            
+            for (let i = 1; i <= count; i++) {
+                inputsContainer.innerHTML += `
+                    <div style="margin-bottom: 10px;">
+                        <input type="text" name="players[]" placeholder="Player ${i} Name" required
+                               style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box;">
+                    </div>
+                `;
+            }
+        }
+
+        // Run once on load, and update whenever the number changes
+        generateInputs();
+        countSelect.addEventListener('change', generateInputs);
+    </script>
+</body>
+</html>

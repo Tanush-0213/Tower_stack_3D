@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Block 3D - Home</title>
+    <link rel="stylesheet" href="{% static 'game/css/style.css' %}?v=5">
+</head>
+<body class="home-body">
+    
+    <nav class="top-nav">
+        <div class="logo">
+            <h1>Tower Block 3D</h1>
+        </div>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <button id="profile-btn" class="nav-btn" style="border: none; cursor: pointer;">👤 Profile</button>
+                <a href="{% url 'logout' %}" class="nav-btn">Log Out</a>
+            {% else %}
+                <a href="{% url 'signin' %}" class="nav-btn">Log In</a> 
+                <a href="{% url 'signup' %}" class="nav-btn">Sign Up</a>
+            {% endif %}
+            <a href="{% url 'setup_room' %}" class="nav-btn">Rooms</a>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div id="menu-3d-background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none;"></div>
+        {% if user.is_authenticated %}
+            <div class="top-left-score">
+                🏆 Best: {{ high_score }}
+            </div>
+        {% else %}
+            <div class="top-left-score" id="guest-score-container" style="display: none;">
+                🏆 Guest Best: <span id="guest-best-score">0</span>
+            </div>
+        {% endif %}
+
+        <div class="global-leaderboard">
+            <h3>🌍 Global Top 5</h3>
+            <ol>
+                {% for entry in top_scores %}
+                    <li>
+                        <span class="lb-name">{{ entry.user__username }}</span> 
+                        <span class="lb-score">{{ entry.max_score }}</span>
+                    </li>
+                {% empty %}
+                    <li style="list-style: none; text-align: center; color: #999;">No scores yet!</li>
+                {% endfor %}
+            </ol>
+        </div>
+            
+        <div class="greeting-container">
+            {% if user.is_authenticated %}
+                <h2>Hello, {{ user.username }}! 🎮</h2>
+            {% else %}
+                <h2 style="margin-bottom: 5px;">Hello, Player! 👻</h2>
+                <p style="color: #030202; font-size: 1rem; margin: 0;">Play as a guest, or log in to save your scores!</p>
+            {% endif %}
+        </div>
+
+        <div class="button-container">
+            <a href="{% url 'game_page' %}" class="play-btn">PLAY NOW!</a>
+        </div>
+
+        {% if user.is_authenticated %}
+            <div id="profile-modal" class="modal-overlay" style="display: none;">
+                <div class="profile-card enhanced-style">
+                    <h2 class="card-header">Player Stats</h2>
+                    <div class="profile-details">
+                        <p><span class="label">Name:</span> {{ user.first_name|default:"Not provided" }}</p>
+                        <p><span class="label">Email:</span> {{ user.email|default:"Not provided" }}</p>
+                        <p><span class="label">Username:</span> {{ user.username }}</p>
+                        <p><span class="label">Date Joined:</span> {{ user.date_joined|date:"M d, Y" }}</p>
+                        <p><span class="label">Personal Best:</span> {{ high_score }}</p>
+                    </div>
+                    <button id="close-profile-bottom" class="close-card-btn">Close</button>
+                </div>
+            </div>
+        {% endif %}
+        <div class="how-to-play-card">
+            <h3 style="margin-bottom: 10px; color: #555;">🎮 How to Play</h3>
+            <ul style="padding-left: 20px; color: #666; font-size: 0.9rem; line-height: 1.6;">
+                <li><strong>Click or Tap</strong> to drop the sliding block.</li>
+                <li>Stack them perfectly to keep your size!</li>
+                <li>Overhangs will be sliced off.</li>
+                <li>See how high you can build!</li>
+            </ul>
+        </div>
+    </main>
+    <script src="{% static 'game/js/home.js' %}?v=2"></script>
+    <script type="module" src="{% static 'game/js/menu_3d.js' %}"></script>
+</body>
+</html>

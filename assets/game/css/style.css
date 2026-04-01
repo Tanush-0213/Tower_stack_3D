@@ -1,0 +1,241 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    
+    /* The Unified Dreamy Background */
+    background: linear-gradient(45deg, #A0C4FF, #BDB2FF, #FFC6FF, #CAFFBF);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* This makes the gradient slowly shift and breathe */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #555;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Main Container for all forms and menus */
+.divbox, #sign {
+    background: #FFFFFC; /* Pastel Off-White from your game palette */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 0; /* Resetting old margins */
+}
+
+/* Form Layout */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+}
+
+/* Inputs & Selects */
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box; /* Keeps padding inside the width limit */
+}
+
+input:focus, select:focus {
+    border-color: #A0C4FF; /* Pastel Blue focus ring */
+}
+
+/* Buttons Base Style */
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #444;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin: 0; /* Resetting old margins */
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    filter: brightness(0.95);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Specific Button Colors based on your game's pastel palette */
+.submit {
+    background-color: #CAFFBF; /* Pastel Green */
+    margin-top: 10px;
+}
+
+#signin {
+    background-color: #9BF6FF; /* Pastel Cyan */
+}
+
+#guest {
+    background-color: #FFD6A5; /* Pastel Orange */
+}
+
+#signup {
+    background-color: #BDB2FF; /* Pastel Purple */
+}
+
+#fpass {
+    background-color: #FFADAD; /* Pastel Red */
+    font-size: 0.9rem;
+}
+
+/* Layout helpers for the main login screen */
+#intogame, #intox {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+#intox {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+/* Fixes the anchor tags wrapping your buttons */
+a {
+    text-decoration: none;
+    width: 100%;
+    display: block; 
+}
+
+/* --- Landing Page Layout (Stumble Guys Style) --- */
+
+/* Resetting the body for the homepage specifically so it fills the screen */
+.home-body {
+    display: block; /* Overrides the flexbox we used for the login boxes */
+    background-color: #D3D4D9;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFD6A5; /* Pastel Orange top bar */
+    padding: 10px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: fixed; /* Keeps it locked to the top */
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.top-nav .logo h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #333;
+    text-shadow: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Styling the buttons in the top bar */
+.nav-btn {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 10px 20px;
+    background-color: #FFFFFC;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0px rgba(0,0,0,0.1);
+    width: auto; /* Overrides the 100% width from the login styles */
+    display: inline-block;
+}
+
+.nav-btn:hover {
+    background-color: #9BF6FF; /* Pastel Cyan on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0px rgba(0,0,0,0.15);
+}
+
+.nav-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px rgba(0,0,0,0.1);
+}
+
+/* Hero Section (The background behind the play button) */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* This creates a cool pastel gradient background until you add a game image */
+    background: linear-gradient(135deg, #A0C4FF 0%, #BDB2FF 100%);
+    padding-top: 60px; /* Pushes content down so the fixed navbar doesn't cover it */
+    box-sizing: border-box;
+}
+
+/* The Massive "PLAY NOW" Button */
+.play-now-btn {
+    background-color: #FFADAD; /* Pastel Red */
+    color: #333;
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 20px 60px;
+    border-radius: 15px;
+    border: 4px solid #333; /* Gives it that cartoon/game UI feel */
+    box-shadow: 0 10px 0 #333; /* Thick 3D drop shadow */
+    text-decoration: none;
+    transition: all 0.1s ease;
+    letter-spacing: 2px;
+    width: auto;
+    display: inline-block;
+}
+
+.play-now-btn:active {
+    transform: translateY(10px); /* Pushes the button down */
+    box-shadow: 0 0 0 #333; /* Removes shadow to complete the click effect */
+}
+
+.play-now-btn:hover {
+    filter: brightness(1.1);
+}

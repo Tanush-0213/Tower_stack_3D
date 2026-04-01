@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'game/css/style.css' %}">
+    <title>Sign Up</title>
+</head>
+<body style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+    
+    <h1 style="color: #555; margin-bottom: 20px;">Sign up</h1>
+    
+    <div class="divbox" style="background: #FFFFFC; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 300px;">
+        
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: red; text-align: center; font-size: 0.9rem;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 15px;">
+                <input type="text" name="first_name" placeholder="Enter Name" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <input type="email" name="email" placeholder="Enter Email" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <input type="text" name="username" placeholder="Enter Username" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <input type="password" name="password" placeholder="Enter password" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <input type="password" name="confirm_password" placeholder="Confirm password" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <button type="submit" class="submit" id="signup" style="width: 100%; background-color: #CAFFBF; color: #333; font-weight: bold; padding: 12px; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; margin-top: 10px;">
+                Submit
+            </button>
+        </form>
+    </div>
+</body>
+</html>

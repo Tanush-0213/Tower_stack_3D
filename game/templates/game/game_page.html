@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Block 3D - Play</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" href="{% static 'game/css/game_page.css' %}?v=4">
+</head>
+<body class="game-body">
+
+    <div class="ui-layer">
+        <a href="{% url 'index' %}" class="back-btn">⬅ Back to Home</a>
+
+        <div id="score">0</div>
+        
+        <div id="game-over">
+            <h2>GAME OVER</h2>
+            <h3 id="final-score">Score: 0</h3>
+            <h4 id="high-score">Best: 0</h4>
+            <button id="play-again-btn" class="play-btn">PLAY AGAIN</button>
+        </div>
+    </div>
+    <div id="player-data" 
+         data-highscore="{{ high_score|default:0 }}" 
+         data-logged-in="{% if user.is_authenticated %}true{% else %}false{% endif %}" 
+         style="display: none;">
+    </div>
+    <script type="module" src="{% static 'game/js/script.js' %}?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Python environment
+.venv/
+env/
+venv/
+__pycache__/
+*.pyc
+
+# Database
+db.sqlite3
+
+# Secrets (Keep your email passwords safe!)
+.env
